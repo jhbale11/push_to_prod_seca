@@ -3,6 +3,8 @@
 > **보고서를 쓰지 않는 회사.** 한 번 기록하면(append-only 클레임), 권한에 맞게, 원하는 양식으로 꺼내 쓰는 조직 온톨로지 보드.
 > React(Vite) + TypeScript **단일 프론트엔드**. 서버 없이 브라우저에서 Claude API(`claude-opus-4-8`)를 직접 호출한다.
 
+🔗 **배포 (라이브 데모):** https://pushtoprodseca.replit.app
+
 ## 아키텍처 (서버 없음)
 
 ```
