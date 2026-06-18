@@ -1,0 +1,1437 @@
+{
+  "seed": {
+    "people": [
+      {
+        "id": "p_jihyun",
+        "name": "지현",
+        "dept": "exec",
+        "title": "대표",
+        "tracks": [
+          "exec",
+          "sales",
+          "ml"
+        ]
+      },
+      {
+        "id": "p_minsu",
+        "name": "민수",
+        "dept": "sales",
+        "title": "엔터프라이즈 영업",
+        "tracks": [
+          "sales",
+          "cs"
+        ]
+      },
+      {
+        "id": "p_seoyeon",
+        "name": "서연",
+        "dept": "sales",
+        "title": "영업 리드",
+        "tracks": [
+          "sales",
+          "exec"
+        ]
+      },
+      {
+        "id": "p_jiho",
+        "name": "지호",
+        "dept": "sales",
+        "title": "SMB 영업",
+        "tracks": [
+          "sales"
+        ]
+      },
+      {
+        "id": "p_jaeho",
+        "name": "재호",
+        "dept": "exec",
+        "title": "재무 담당",
+        "tracks": [
+          "exec"
+        ]
+      },
+      {
+        "id": "p_sujin",
+        "name": "수진",
+        "dept": "ml",
+        "title": "ML 리드",
+        "tracks": [
+          "ml",
+          "platform",
+          "exec"
+        ]
+      },
+      {
+        "id": "p_doyun",
+        "name": "도윤",
+        "dept": "ml",
+        "title": "ML 엔지니어",
+        "tracks": [
+          "ml",
+          "platform"
+        ]
+      },
+      {
+        "id": "p_hayoon",
+        "name": "하윤",
+        "dept": "platform",
+        "title": "플랫폼 엔지니어",
+        "tracks": [
+          "platform",
+          "cs"
+        ]
+      },
+      {
+        "id": "p_junho",
+        "name": "준호",
+        "dept": "cs",
+        "title": "CS 리드",
+        "tracks": [
+          "cs",
+          "exec"
+        ]
+      },
+      {
+        "id": "p_yerin",
+        "name": "예린",
+        "dept": "cs",
+        "title": "CS 담당",
+        "tracks": [
+          "cs"
+        ]
+      },
+      {
+        "id": "p_nara",
+        "name": "나라",
+        "dept": "mktg",
+        "title": "마케팅 리드",
+        "tracks": [
+          "mktg"
+        ]
+      }
+    ],
+    "accounts": [
+      {
+        "id": "a_hanbit",
+        "name": "한빛물산",
+        "track": "sales"
+      },
+      {
+        "id": "a_daeon",
+        "name": "대온테크",
+        "track": "sales"
+      },
+      {
+        "id": "a_sejin",
+        "name": "세진로지스",
+        "track": "sales"
+      },
+      {
+        "id": "a_mugung",
+        "name": "무궁화금융",
+        "track": "sales"
+      },
+      {
+        "id": "a_byeol",
+        "name": "별빛유통",
+        "track": "sales"
+      }
+    ],
+    "deals": [
+      {
+        "id": "d_hanbit",
+        "name": "한빛물산 AI도입",
+        "track": "sales",
+        "account": "a_hanbit",
+        "owner": "p_minsu"
+      },
+      {
+        "id": "d_daeon",
+        "name": "대온테크 PoC",
+        "track": "sales",
+        "account": "a_daeon",
+        "owner": "p_jiho"
+      },
+      {
+        "id": "d_sejin",
+        "name": "세진로지스 계약",
+        "track": "sales",
+        "account": "a_sejin",
+        "owner": "p_minsu"
+      },
+      {
+        "id": "d_mugung",
+        "name": "무궁화금융 계약",
+        "track": "sales",
+        "account": "a_mugung",
+        "owner": "p_seoyeon"
+      },
+      {
+        "id": "d_byeol",
+        "name": "별빛유통 계약",
+        "track": "sales",
+        "account": "a_byeol",
+        "owner": "p_jiho"
+      }
+    ],
+    "projects": [
+      {
+        "id": "pr_rag",
+        "name": "고객 RAG 파인튜닝",
+        "track": "ml",
+        "owner": "p_doyun"
+      },
+      {
+        "id": "pr_billing",
+        "name": "사용량 과금 자동화",
+        "track": "platform",
+        "owner": "p_sujin"
+      },
+      {
+        "id": "pr_dash",
+        "name": "고객 상태 대시보드",
+        "track": "platform",
+        "owner": "p_hayoon"
+      },
+      {
+        "id": "pr_api",
+        "name": "추론 API 공개",
+        "track": "platform",
+        "owner": "p_doyun"
+      },
+      {
+        "id": "pr_eval",
+        "name": "한국어 안전 평가셋",
+        "track": "ml",
+        "owner": "p_sujin"
+      }
+    ],
+    "issues": [
+      {
+        "id": "i_hanbit_budget",
+        "name": "한빛물산 예산 축소",
+        "track": "cs"
+      },
+      {
+        "id": "i_daeon_hallu",
+        "name": "대온테크 환각 이슈",
+        "track": "cs"
+      },
+      {
+        "id": "i_sejin_export",
+        "name": "세진로지스 출력 오류",
+        "track": "cs"
+      },
+      {
+        "id": "i_byeol_churn",
+        "name": "별빛유통 이탈 징후",
+        "track": "cs"
+      },
+      {
+        "id": "i_cs_wiki",
+        "name": "CS 프롬프트 위키 미갱신",
+        "track": "cs"
+      },
+      {
+        "id": "i_report_format",
+        "name": "주간보고 양식 변경",
+        "track": "platform"
+      },
+      {
+        "id": "i_gpu_cost",
+        "name": "추론 비용 급증",
+        "track": "exec"
+      }
+    ],
+    "metrics": [
+      {
+        "id": "m_mrr",
+        "name": "MRR",
+        "track": "exec"
+      },
+      {
+        "id": "m_arr_forecast",
+        "name": "ARR 전망",
+        "track": "exec"
+      },
+      {
+        "id": "m_new_contracts",
+        "name": "신규 계약 수",
+        "track": "exec"
+      },
+      {
+        "id": "m_recognized_revenue",
+        "name": "매출 인식",
+        "track": "exec"
+      },
+      {
+        "id": "m_runway",
+        "name": "런웨이",
+        "track": "exec"
+      },
+      {
+        "id": "m_nps",
+        "name": "NPS",
+        "track": "exec"
+      },
+      {
+        "id": "m_inferencecost",
+        "name": "추론 비용",
+        "track": "exec"
+      }
+    ],
+    "campaigns": [
+      {
+        "id": "cm_investor_update",
+        "name": "6월 투자자 업데이트",
+        "track": "exec",
+        "owner": "p_jihyun"
+      },
+      {
+        "id": "cm_weekly_report",
+        "name": "주간보고",
+        "track": "exec",
+        "owner": "p_seoyeon"
+      },
+      {
+        "id": "cm_allhands",
+        "name": "격주 전사 미팅",
+        "track": "exec",
+        "owner": "p_jihyun"
+      },
+      {
+        "id": "cm_webinar",
+        "name": "AI 도입 웨비나",
+        "track": "mktg",
+        "owner": "p_nara"
+      }
+    ]
+  },
+  "tracks": {
+    "sales": {
+      "name": "영업",
+      "color": "#6a5cf0",
+      "icon": "🤝"
+    },
+    "ml": {
+      "name": "ML팀",
+      "color": "#0e9488",
+      "icon": "🧠"
+    },
+    "platform": {
+      "name": "플랫폼",
+      "color": "#3b82d6",
+      "icon": "⚙️"
+    },
+    "cs": {
+      "name": "고객성공",
+      "color": "#d6772b",
+      "icon": "💬"
+    },
+    "exec": {
+      "name": "경영·재무",
+      "color": "#a32d2d",
+      "icon": "🔒"
+    },
+    "mktg": {
+      "name": "마케팅",
+      "color": "#b8690b",
+      "icon": "📣"
+    }
+  },
+  "relations": [
+    [
+      "p_minsu",
+      "d_hanbit",
+      "담당"
+    ],
+    [
+      "p_seoyeon",
+      "d_hanbit",
+      "관리"
+    ],
+    [
+      "d_hanbit",
+      "a_hanbit",
+      "대상"
+    ],
+    [
+      "d_hanbit",
+      "pr_rag",
+      "요구"
+    ],
+    [
+      "d_hanbit",
+      "i_hanbit_budget",
+      "경보"
+    ],
+    [
+      "d_hanbit",
+      "m_arr_forecast",
+      "반영"
+    ],
+    [
+      "d_hanbit",
+      "m_new_contracts",
+      "반영"
+    ],
+    [
+      "d_hanbit",
+      "cm_investor_update",
+      "영향"
+    ],
+    [
+      "d_hanbit",
+      "cm_weekly_report",
+      "반영"
+    ],
+    [
+      "d_hanbit",
+      "cm_allhands",
+      "반영"
+    ],
+    [
+      "p_jiho",
+      "d_daeon",
+      "담당"
+    ],
+    [
+      "d_daeon",
+      "a_daeon",
+      "대상"
+    ],
+    [
+      "d_daeon",
+      "i_daeon_hallu",
+      "경보"
+    ],
+    [
+      "i_daeon_hallu",
+      "pr_eval",
+      "차단"
+    ],
+    [
+      "i_daeon_hallu",
+      "pr_dash",
+      "차단"
+    ],
+    [
+      "p_minsu",
+      "d_sejin",
+      "담당"
+    ],
+    [
+      "d_sejin",
+      "a_sejin",
+      "대상"
+    ],
+    [
+      "d_sejin",
+      "i_sejin_export",
+      "경보"
+    ],
+    [
+      "d_sejin",
+      "cm_weekly_report",
+      "반영"
+    ],
+    [
+      "p_seoyeon",
+      "d_mugung",
+      "담당"
+    ],
+    [
+      "d_mugung",
+      "a_mugung",
+      "대상"
+    ],
+    [
+      "d_mugung",
+      "pr_billing",
+      "요구"
+    ],
+    [
+      "d_mugung",
+      "m_recognized_revenue",
+      "반영"
+    ],
+    [
+      "p_jiho",
+      "d_byeol",
+      "담당"
+    ],
+    [
+      "d_byeol",
+      "a_byeol",
+      "대상"
+    ],
+    [
+      "d_byeol",
+      "i_byeol_churn",
+      "경보"
+    ],
+    [
+      "i_byeol_churn",
+      "m_nps",
+      "반영"
+    ],
+    [
+      "i_byeol_churn",
+      "cm_weekly_report",
+      "반영"
+    ],
+    [
+      "p_doyun",
+      "pr_rag",
+      "담당"
+    ],
+    [
+      "p_sujin",
+      "pr_billing",
+      "담당"
+    ],
+    [
+      "p_hayoon",
+      "pr_dash",
+      "담당"
+    ],
+    [
+      "p_doyun",
+      "pr_api",
+      "담당"
+    ],
+    [
+      "p_sujin",
+      "pr_eval",
+      "담당"
+    ],
+    [
+      "p_junho",
+      "i_hanbit_budget",
+      "담당"
+    ],
+    [
+      "p_junho",
+      "i_byeol_churn",
+      "담당"
+    ],
+    [
+      "p_yerin",
+      "i_daeon_hallu",
+      "담당"
+    ],
+    [
+      "p_yerin",
+      "i_sejin_export",
+      "담당"
+    ],
+    [
+      "p_junho",
+      "i_cs_wiki",
+      "담당"
+    ],
+    [
+      "p_jaeho",
+      "i_gpu_cost",
+      "담당"
+    ],
+    [
+      "p_jihyun",
+      "m_mrr",
+      "관리"
+    ],
+    [
+      "p_jihyun",
+      "m_arr_forecast",
+      "관리"
+    ],
+    [
+      "p_jaeho",
+      "m_recognized_revenue",
+      "관리"
+    ],
+    [
+      "p_jaeho",
+      "m_runway",
+      "관리"
+    ],
+    [
+      "p_jihyun",
+      "m_new_contracts",
+      "관리"
+    ],
+    [
+      "p_junho",
+      "m_nps",
+      "관리"
+    ],
+    [
+      "p_jaeho",
+      "m_inferencecost",
+      "관리"
+    ],
+    [
+      "m_new_contracts",
+      "cm_investor_update",
+      "반영"
+    ],
+    [
+      "m_recognized_revenue",
+      "cm_investor_update",
+      "반영"
+    ],
+    [
+      "m_mrr",
+      "cm_investor_update",
+      "반영"
+    ],
+    [
+      "m_arr_forecast",
+      "cm_investor_update",
+      "반영"
+    ],
+    [
+      "m_runway",
+      "cm_investor_update",
+      "반영"
+    ],
+    [
+      "m_nps",
+      "cm_investor_update",
+      "반영"
+    ],
+    [
+      "m_inferencecost",
+      "cm_investor_update",
+      "반영"
+    ],
+    [
+      "cm_weekly_report",
+      "i_report_format",
+      "영향"
+    ],
+    [
+      "i_report_format",
+      "pr_dash",
+      "영향"
+    ],
+    [
+      "i_cs_wiki",
+      "cm_weekly_report",
+      "경보"
+    ],
+    [
+      "i_gpu_cost",
+      "m_inferencecost",
+      "반영"
+    ],
+    [
+      "i_gpu_cost",
+      "m_runway",
+      "반영"
+    ],
+    [
+      "pr_rag",
+      "i_gpu_cost",
+      "유발"
+    ],
+    [
+      "pr_api",
+      "i_gpu_cost",
+      "유발"
+    ],
+    [
+      "cm_webinar",
+      "d_hanbit",
+      "지원"
+    ],
+    [
+      "cm_webinar",
+      "pr_api",
+      "연계"
+    ]
+  ],
+  "claims": [
+    {
+      "e": "d_hanbit",
+      "attr": "발굴",
+      "val": "리드 확보",
+      "old": null,
+      "vis": 2,
+      "by": "p_minsu",
+      "src": "한빛물산 인바운드 리드가 AI 도입 웨비나 후 유입됨",
+      "age": 4320,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.32
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "단계",
+      "val": "미팅",
+      "old": "리드",
+      "vis": 2,
+      "by": "p_minsu",
+      "src": "1차 미팅 완료. 사내 문서 RAG와 보안 요구사항 확인",
+      "age": 2880,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.42
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "규모",
+      "val": "3억",
+      "old": null,
+      "vis": 3,
+      "by": "p_minsu",
+      "src": "주간보고: 한빛물산 AI도입 3억, 12월 체결 예상",
+      "age": 2880,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.58,
+      "cited": [
+        "주간보고",
+        "격주 전사 미팅"
+      ]
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "단계",
+      "val": "제안",
+      "old": "미팅",
+      "vis": 2,
+      "by": "p_minsu",
+      "src": "제안서 제출. 도메인 파인튜닝 + 온프레 추론 포함",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.61
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "규모",
+      "val": "2억",
+      "old": "3억",
+      "vis": 3,
+      "by": "p_minsu",
+      "src": "슬랙 #sales: 예산 삭감으로 3억→2억 조정. 파인튜닝 범위 축소, 계약 기간 연장 논의",
+      "age": 180,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.88,
+      "cited": [
+        "6월 투자자 업데이트",
+        "주간보고"
+      ]
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "조건",
+      "val": "2년 약정 검토",
+      "old": "1년 약정",
+      "vis": 3,
+      "by": "p_minsu",
+      "src": "한빛_2차미팅.pdf: 금액 축소 대신 계약 기간 연장 제안",
+      "age": 170,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.82
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "단계",
+      "val": "협상",
+      "old": "제안",
+      "vis": 2,
+      "by": "p_minsu",
+      "src": "협상 진입. 화요일까지 수정 견적 회신 예정",
+      "age": 165,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.73
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "체결 확률",
+      "val": "50%",
+      "old": null,
+      "vis": 2,
+      "by": "p_minsu",
+      "src": "민수: 예산 변수가 커져 50%로 보는 게 안전",
+      "age": 120,
+      "status": "promoted",
+      "trust": "conflict",
+      "imp": 0.81
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "체결 확률",
+      "val": "70%",
+      "old": null,
+      "vis": 2,
+      "by": "p_seoyeon",
+      "src": "서연: 의사결정권자 반응이 좋아 70% 유지",
+      "age": 110,
+      "status": "promoted",
+      "trust": "conflict",
+      "imp": 0.81
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "회신 기한",
+      "val": "6/16(화)",
+      "old": null,
+      "vis": 2,
+      "by": "p_minsu",
+      "src": "수정 견적 화요일 회신 예정",
+      "age": 105,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.76
+    },
+    {
+      "e": "d_hanbit",
+      "attr": "할인 정책",
+      "val": "2년 약정 12% 검토",
+      "old": null,
+      "vis": 3,
+      "by": "p_minsu",
+      "src": "작년 세진로지스 기준 12% 할인까지 검토 가능",
+      "age": 30,
+      "status": "pending",
+      "target": 3,
+      "trust": "auto",
+      "imp": 0.7
+    },
+    {
+      "e": "i_hanbit_budget",
+      "attr": "상태",
+      "val": "도입 범위 재조정",
+      "old": null,
+      "vis": 2,
+      "by": "p_junho",
+      "src": "CS 메모: 예산 삭감으로 파인튜닝 범위와 우선순위 재조정 필요",
+      "age": 150,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.79
+    },
+    {
+      "e": "i_hanbit_budget",
+      "attr": "리스크",
+      "val": "RAG 정확도 미달 시 체결 지연",
+      "old": null,
+      "vis": 2,
+      "by": "p_junho",
+      "src": "고객: 사내 문서 답변 정확도가 기준 넘어야 내부 승인 가능",
+      "age": 140,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.86
+    },
+    {
+      "e": "pr_rag",
+      "attr": "진행률",
+      "val": "40%",
+      "old": null,
+      "vis": 2,
+      "by": "p_doyun",
+      "src": "ML 주간보고: 한빛 도메인 RAG 파인튜닝 40%",
+      "age": 700,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.48
+    },
+    {
+      "e": "pr_rag",
+      "attr": "진행률",
+      "val": "60%",
+      "old": "40%",
+      "vis": 2,
+      "by": "p_doyun",
+      "src": "검색 파이프라인 + 1차 파인튜닝 완료",
+      "age": 130,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.62
+    },
+    {
+      "e": "pr_rag",
+      "attr": "성능",
+      "val": "사내문서 정확도 71→82%",
+      "old": "71%",
+      "vis": 2,
+      "by": "p_doyun",
+      "src": "한빛 샘플셋 기준 82% 달성",
+      "age": 120,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.7
+    },
+    {
+      "e": "pr_rag",
+      "attr": "블로커",
+      "val": "고객 문서셋 추가 수령 지연",
+      "old": null,
+      "vis": 1,
+      "by": "p_doyun",
+      "src": "개발 채널: 고객사 실데이터 미수령으로 평가 정체",
+      "age": 90,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.84
+    },
+    {
+      "e": "pr_rag",
+      "attr": "요청",
+      "val": "한빛 체결 데드라인 공유 필요",
+      "old": null,
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "수진: 영업이 고객 승인 데드라인을 ML팀에 공유해야 함",
+      "age": 75,
+      "status": "pending",
+      "target": 2,
+      "trust": "auto",
+      "imp": 0.72
+    },
+    {
+      "e": "m_new_contracts",
+      "attr": "영업 집계",
+      "val": "신규 계약 3건",
+      "old": null,
+      "vis": 3,
+      "by": "p_seoyeon",
+      "src": "영업 주간보고: 무궁화·세진·한빛 신규/확정 예상 3건",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.9,
+      "cited": [
+        "주간보고",
+        "격주 전사 미팅",
+        "대표 DM"
+      ]
+    },
+    {
+      "e": "m_recognized_revenue",
+      "attr": "재무 집계",
+      "val": "매출 인식 2건",
+      "old": null,
+      "vis": 3,
+      "by": "p_jaeho",
+      "src": "6월 매출 인식 시트: 한빛물산은 조건 변경으로 이번 달 제외",
+      "age": 1380,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.9,
+      "cited": [
+        "6월 투자자 업데이트"
+      ]
+    },
+    {
+      "e": "m_recognized_revenue",
+      "attr": "차이 사유",
+      "val": "한빛물산은 다음 달 인식",
+      "old": null,
+      "vis": 3,
+      "by": "p_jaeho",
+      "src": "계약은 협상 중이나 결제·인식 기준이 7월로 밀림",
+      "age": 170,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.88
+    },
+    {
+      "e": "m_mrr",
+      "attr": "현재값",
+      "val": "4,200만원",
+      "old": "3,900만원",
+      "vis": 3,
+      "by": "p_jaeho",
+      "src": "6월 MRR 4,200만원, 전월비 +7.7%",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.86
+    },
+    {
+      "e": "m_arr_forecast",
+      "attr": "전망",
+      "val": "5.0억",
+      "old": "5.4억",
+      "vis": 3,
+      "by": "p_jaeho",
+      "src": "한빛 3억→2억 반영. ARR 전망 5.4억→5.0억 수정",
+      "age": 150,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.93,
+      "cited": [
+        "6월 투자자 업데이트"
+      ]
+    },
+    {
+      "e": "m_runway",
+      "attr": "개월",
+      "val": "12개월",
+      "old": "14개월",
+      "vis": 3,
+      "by": "p_jaeho",
+      "src": "추론 비용 증가와 채용 반영 후 런웨이 12개월",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.92
+    },
+    {
+      "e": "m_nps",
+      "attr": "현재값",
+      "val": "42",
+      "old": "48",
+      "vis": 3,
+      "by": "p_junho",
+      "src": "별빛유통 사용률 저하와 환각 불만 반영. NPS 48→42 하락",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.82
+    },
+    {
+      "e": "m_inferencecost",
+      "attr": "현재값",
+      "val": "월 1,850만원",
+      "old": "1,200만원",
+      "vis": 3,
+      "by": "p_jaeho",
+      "src": "추론 비용 월 1,850만원으로 급증. 매출의 44%",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.9,
+      "cited": [
+        "6월 투자자 업데이트"
+      ]
+    },
+    {
+      "e": "i_gpu_cost",
+      "attr": "원인",
+      "val": "RAG 트래픽 + API 베타 증가",
+      "old": null,
+      "vis": 2,
+      "by": "p_jaeho",
+      "src": "한빛 RAG 테스트와 공개 API 베타로 토큰 사용량 급증",
+      "age": 200,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.85
+    },
+    {
+      "e": "i_gpu_cost",
+      "attr": "대응",
+      "val": "소형 모델 라우팅 검토",
+      "old": null,
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "수진: 쉬운 질의는 경량 모델로 라우팅해 비용 절감 검토",
+      "age": 90,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.7
+    },
+    {
+      "e": "cm_investor_update",
+      "attr": "상태",
+      "val": "작성 중",
+      "old": null,
+      "vis": 3,
+      "by": "p_jihyun",
+      "src": "대표 DM: 월말 투자자 업데이트 초안 작성 시작",
+      "age": 360,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.74
+    },
+    {
+      "e": "cm_investor_update",
+      "attr": "블로커",
+      "val": "신규 계약 3건 vs 매출 인식 2건 불일치",
+      "old": null,
+      "vis": 3,
+      "by": "p_jihyun",
+      "src": "대표가 영업/재무 숫자 불일치 확인 요청",
+      "age": 220,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.95
+    },
+    {
+      "e": "cm_investor_update",
+      "attr": "수정 필요",
+      "val": "한빛물산 2억 재협상 반영",
+      "old": "3억 체결 예상",
+      "vis": 3,
+      "by": "p_jihyun",
+      "src": "기존 초안에는 한빛물산 3억으로 기재되어 있었음",
+      "age": 160,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.92
+    },
+    {
+      "e": "cm_investor_update",
+      "attr": "필요 데이터",
+      "val": "MRR·신규계약·매출인식·런웨이·추론비용",
+      "old": null,
+      "vis": 3,
+      "by": "p_jihyun",
+      "src": "투자자 업데이트 템플릿 필수 항목",
+      "age": 350,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.72
+    },
+    {
+      "e": "cm_weekly_report",
+      "attr": "반복 작성",
+      "val": "같은 숫자를 주간보고·전사미팅·대표DM에 3번 정리",
+      "old": null,
+      "vis": 2,
+      "by": "p_seoyeon",
+      "src": "서연: 이번 달 신규 계약 숫자를 세 번 다시 씀",
+      "age": 900,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.82
+    },
+    {
+      "e": "cm_weekly_report",
+      "attr": "양식",
+      "val": "프로젝트별 진행률 표",
+      "old": "한 일/할 일/이슈",
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "새 ML 리드 요청으로 주간보고 양식 변경",
+      "age": 1200,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.68
+    },
+    {
+      "e": "cm_allhands",
+      "attr": "상태",
+      "val": "격주 전사 미팅 슬라이드 준비",
+      "old": null,
+      "vis": 2,
+      "by": "p_jihyun",
+      "src": "전사 미팅에 영업/ML/CS 주요 변화 반영 필요",
+      "age": 700,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.58
+    },
+    {
+      "e": "i_report_format",
+      "attr": "문제",
+      "val": "양식 변경 때마다 작성자가 다시 맞춤",
+      "old": null,
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "ML팀 회고: 내용은 같은데 보고 형식만 바뀜",
+      "age": 1100,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.77
+    },
+    {
+      "e": "i_cs_wiki",
+      "attr": "상태",
+      "val": "3개월 미갱신",
+      "old": null,
+      "vis": 2,
+      "by": "p_junho",
+      "src": "CS 프롬프트 위키 최종 수정일이 3개월 전. 모델 업데이트 후 응대 가이드 안 맞음",
+      "age": 4320,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.72
+    },
+    {
+      "e": "i_cs_wiki",
+      "attr": "대체 경로",
+      "val": "슬랙 검색 또는 옆자리 문의",
+      "old": null,
+      "vis": 2,
+      "by": "p_yerin",
+      "src": "예린: 급할 때는 위키보다 슬랙 검색 후 준호에게 물어봄",
+      "age": 200,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.79
+    },
+    {
+      "e": "d_daeon",
+      "attr": "단계",
+      "val": "협상",
+      "old": "견적",
+      "vis": 2,
+      "by": "p_jiho",
+      "src": "대온테크 PoC 협상 진입",
+      "age": 600,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.55
+    },
+    {
+      "e": "d_daeon",
+      "attr": "규모",
+      "val": "1.2억",
+      "old": null,
+      "vis": 3,
+      "by": "p_jiho",
+      "src": "연 1.2억 견적",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.5
+    },
+    {
+      "e": "i_daeon_hallu",
+      "attr": "심각도",
+      "val": "P1",
+      "old": null,
+      "vis": 2,
+      "by": "p_yerin",
+      "src": "대온 PoC 중 환각 답변 발생, 평가 중단",
+      "age": 55,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.9
+    },
+    {
+      "e": "i_daeon_hallu",
+      "attr": "상태",
+      "val": "ML팀 이관",
+      "old": "접수",
+      "vis": 2,
+      "by": "p_yerin",
+      "src": "안전 평가셋팀으로 이관",
+      "age": 40,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.72
+    },
+    {
+      "e": "d_sejin",
+      "attr": "단계",
+      "val": "제안",
+      "old": null,
+      "vis": 2,
+      "by": "p_minsu",
+      "src": "세진로지스 제안 단계",
+      "age": 1000,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.45
+    },
+    {
+      "e": "d_sejin",
+      "attr": "리스크",
+      "val": "경쟁 AI벤더 제안서 입수",
+      "old": null,
+      "vis": 2,
+      "by": "p_minsu",
+      "src": "세진로지스가 경쟁 AI 벤더 제안서를 받음",
+      "age": 95,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.75
+    },
+    {
+      "e": "i_sejin_export",
+      "attr": "심각도",
+      "val": "P3",
+      "old": null,
+      "vis": 1,
+      "by": "p_yerin",
+      "src": "리포트 자동생성 일부 표 깨짐",
+      "age": 600,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.34
+    },
+    {
+      "e": "d_mugung",
+      "attr": "단계",
+      "val": "체결 완료",
+      "old": "협상",
+      "vis": 2,
+      "by": "p_seoyeon",
+      "src": "무궁화금융 체결 완료",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.64
+    },
+    {
+      "e": "d_mugung",
+      "attr": "규모",
+      "val": "1.5억",
+      "old": null,
+      "vis": 3,
+      "by": "p_seoyeon",
+      "src": "1.5억 확정. 투자자 업데이트 포함",
+      "age": 1440,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.72,
+      "cited": [
+        "6월 투자자 업데이트"
+      ]
+    },
+    {
+      "e": "d_byeol",
+      "attr": "단계",
+      "val": "온보딩",
+      "old": null,
+      "vis": 2,
+      "by": "p_jiho",
+      "src": "별빛유통 온보딩 시작",
+      "age": 800,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.42
+    },
+    {
+      "e": "i_byeol_churn",
+      "attr": "리스크",
+      "val": "사용률 저조",
+      "old": null,
+      "vis": 2,
+      "by": "p_junho",
+      "src": "별빛유통 AI 어시스턴트 사용 빈도 낮음. 이탈 징후",
+      "age": 120,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.81
+    },
+    {
+      "e": "i_byeol_churn",
+      "attr": "다음 액션",
+      "val": "CS 온보딩 콜 재예약",
+      "old": null,
+      "vis": 2,
+      "by": "p_junho",
+      "src": "담당자에게 온보딩 콜 재예약 요청",
+      "age": 80,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.62
+    },
+    {
+      "e": "pr_billing",
+      "attr": "진행률",
+      "val": "85%",
+      "old": null,
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "사용량 과금 자동화 85%. 무궁화 요건 반영",
+      "age": 200,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.66
+    },
+    {
+      "e": "pr_dash",
+      "attr": "진행률",
+      "val": "30%",
+      "old": null,
+      "vis": 2,
+      "by": "p_hayoon",
+      "src": "고객 상태 대시보드 30%",
+      "age": 300,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.46
+    },
+    {
+      "e": "pr_dash",
+      "attr": "블로커",
+      "val": "대온 환각 이슈와 연계",
+      "old": null,
+      "vis": 2,
+      "by": "p_hayoon",
+      "src": "대온 환각 원인 분석이 대시보드 품질 지표와 연결됨",
+      "age": 90,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.8
+    },
+    {
+      "e": "pr_api",
+      "attr": "진행률",
+      "val": "베타",
+      "old": "착수",
+      "vis": 2,
+      "by": "p_doyun",
+      "src": "추론 API 베타. 웨비나 후 엔터프라이즈 문의 증가",
+      "age": 400,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.55
+    },
+    {
+      "e": "pr_eval",
+      "attr": "단계",
+      "val": "평가셋 구축",
+      "old": null,
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "한국어 안전 평가셋 구축. 환각·탈옥 케이스 수집",
+      "age": 250,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.6
+    },
+    {
+      "e": "pr_eval",
+      "attr": "발견",
+      "val": "환각 케이스 18건",
+      "old": null,
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "대온 사례 포함 환각 18건 정리",
+      "age": 100,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.75
+    },
+    {
+      "e": "cm_webinar",
+      "attr": "성과",
+      "val": "리드 32건",
+      "old": null,
+      "vis": 2,
+      "by": "p_nara",
+      "src": "AI 도입 웨비나 후 리드 32건 유입",
+      "age": 60,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.6
+    },
+    {
+      "e": "cm_webinar",
+      "attr": "지원",
+      "val": "한빛물산 인바운드 유입",
+      "old": null,
+      "vis": 2,
+      "by": "p_nara",
+      "src": "한빛물산은 웨비나 참석 후 인바운드 문의",
+      "age": 4320,
+      "status": "promoted",
+      "trust": "confirmed",
+      "imp": 0.54
+    }
+  ]
+}
