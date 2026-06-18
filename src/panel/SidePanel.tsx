@@ -58,11 +58,14 @@ export function SidePanel() {
       break;
     }
     case "captured": {
-      const e = sel.entitiesById[panel.entityId];
+      const e = sel.entitiesById[panel.primaryId];
       header = {
         mode: "mode-know",
         badge: "기록됨",
-        title: (e?.name ?? "업무") + " · 기록됨",
+        title:
+          panel.entityIds.length > 1
+            ? `${panel.entityIds.length}개 업무 · 기록됨`
+            : (e?.name ?? "업무") + " · 기록됨",
         track: e?.track,
       };
       body = <CapturedPanel />;

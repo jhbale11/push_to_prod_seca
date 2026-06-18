@@ -173,6 +173,45 @@ export interface ScreenPt {
   stage?: number;
 }
 
+// ───────── 시간 축 모델 ─────────
+export type WorkStatus = "past" | "current" | "future";
+export interface TimeSpan {
+  start: number; // 첫 활동 시각
+  end: number; // 완료 시각(과거) 또는 예상 완료(미래)
+  progress: number;
+  status: WorkStatus;
+}
+
+const DAY = 86400000;
+const COMPLETE_RE = /(완료|체결|배포|정산|종료|클로즈|오픈)/;
+
+/**
+ * 업무의 시간 구간을 추정한다.
+ * - 완료된 업무: start~마지막 클레임(과거)
+ * - 진행/예정: start~예상완료(현재 이후로 뻗음). 진행률이 낮을수록 미래로 더 멀리.
+ */
+export function entityTimeSpan(claims: Claim[], now: number): TimeSpan {
+  if (!claims.length)
+    return { start: now, end: now, progress: 0.1, status: "current" };
+  const sorted = claims.slice().sort((a, b) => a.createdAt - b.createdAt);
+  const start = sorted[0].createdAt;
+  const lastT = sorted[sorted.length - 1].createdAt;
+  const prog = workProgress(claims).slice(-1)[0]?.stage ?? 0.1;
+  const completed =
+    prog >= 0.9 ||
+    claims.some((c) => COMPLETE_RE.test(c.val) || /완료/.test(c.attr));
+  const HORIZON = 3 * DAY;
+  const end = completed
+    ? lastT
+    : Math.max(now + (1 - prog) * HORIZON, lastT + DAY * 0.2);
+  const status: WorkStatus = completed
+    ? "past"
+    : (start + end) / 2 > now
+      ? "future"
+      : "current";
+  return { start, end, progress: prog, status };
+}
+
 /** 튜브 외곽선 좌우 오프셋 */
 export function roundedTube(
   sm: ScreenPt[],

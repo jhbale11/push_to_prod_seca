@@ -3,10 +3,12 @@ import {
   Cam,
   catmull3,
   CurvePt,
+  entityTimeSpan,
   project as projectPure,
   roundedTube,
   ScreenPt,
   stageColor,
+  TimeSpan,
   trackZ,
   TRACK_ORDER,
   workProgress,
@@ -64,6 +66,10 @@ export class CanvasController {
   private gdrag: any = null;
   private wormPts: { sx: number; sy: number; r: number; wid: string; depth: number }[] = [];
   private orbit: any = null;
+  // 웜 뷰 시간축 범위 (drawWorm에서 매 프레임 갱신, drawAxes가 사용)
+  private tMin = 0;
+  private tMax = 0;
+  private tNow = 0;
 
   constructor(
     cv: HTMLCanvasElement,
@@ -290,31 +296,66 @@ export class CanvasController {
       ctx.fillText(trackIcon(sel, t) + " " + trackName(sel, t), lab.sx, lab.sy + 4);
     });
     ctx.globalAlpha = 1;
-    ([
-      ["발굴", 0.1],
-      ["진행", 0.5],
-      ["완료", 0.92],
-    ] as [string, number][]).forEach(([lab, sx]) => {
-      const x = sx * 2 - 1;
-      const a = this.project(x, 0, -1.05),
-        b = this.project(x, 1.02, -1.05);
-      ctx.strokeStyle = "rgba(0,0,0,.05)";
-      ctx.lineWidth = 1;
+    // ── 시간축 (과거 → 지금 → 미래) ──
+    const tMin = this.tMin,
+      tMax = this.tMax,
+      tNow = this.tNow;
+    if (tMax > tMin) {
+      const timeToX = (t: number) => ((t - tMin) / (tMax - tMin)) * 2 - 1;
+      const span = tMax - tMin,
+        DAY = 86400000;
+      let step = DAY;
+      while (span / step > 7) step *= 2;
+      const startTick = Math.ceil(tMin / step) * step;
+      for (let t = startTick; t <= tMax; t += step) {
+        const x = timeToX(t);
+        const a = this.project(x, 0, -1.05),
+          b = this.project(x, 1.0, -1.05);
+        ctx.strokeStyle = "rgba(0,0,0,.04)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+        const d = new Date(t);
+        const ll = this.project(x, -0.06, -1.05);
+        ctx.fillStyle = "#cfcdc6";
+        ctx.font = "8px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(d.getMonth() + 1 + "/" + d.getDate(), ll.sx, ll.sy);
+      }
+      // NOW 기준선
+      const nx = timeToX(tNow);
+      const na = this.project(nx, 0, -1.05),
+        nb = this.project(nx, 1.06, -1.05);
+      ctx.strokeStyle = "rgba(106,92,240,.55)";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
       ctx.beginPath();
-      ctx.moveTo(a.sx, a.sy);
-      ctx.lineTo(b.sx, b.sy);
+      ctx.moveTo(na.sx, na.sy);
+      ctx.lineTo(nb.sx, nb.sy);
       ctx.stroke();
-      const ll = this.project(x, -0.1, -1.05);
+      ctx.setLineDash([]);
+      const nl = this.project(nx, -0.14, -1.05);
+      ctx.fillStyle = "#6a5cf0";
+      ctx.font = "600 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("지금", nl.sx, nl.sy);
+      // 과거 / 미래 라벨
       ctx.fillStyle = "#b8b6ad";
       ctx.font = "9px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(lab, ll.sx, ll.sy);
-    });
+      const pl = this.project(-1, 1.12, -1.05);
+      ctx.textAlign = "left";
+      ctx.fillText("◀ 과거·완료", pl.sx, pl.sy);
+      const fl = this.project(1, 1.12, -1.05);
+      ctx.textAlign = "right";
+      ctx.fillText("예정·미래 ▶", fl.sx, fl.sy);
+    }
     const arr = this.project(0, -0.2, -1.05);
     ctx.fillStyle = "#b8b6ad";
     ctx.font = "10px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("진행 →", arr.sx, arr.sy);
+    ctx.fillText("시간 →", arr.sx, arr.sy);
     const o = this.project(-1.05, 0, -1.05),
       tp = this.project(-1.05, 1, -1.05);
     ctx.strokeStyle = "rgba(0,0,0,.1)";
@@ -367,6 +408,37 @@ export class CanvasController {
       ctx.fillText("표시할 업무가 없습니다", this.W / 2, this.H / 2);
       return;
     }
+    // ── 시간축 범위 계산 (모든 보이는 업무 기준) ──
+    const now = Date.now();
+    const spans: Record<string, TimeSpan> = {};
+    let tMin = Infinity,
+      tMax = -Infinity;
+    vis.forEach((wid) => {
+      const cs = sel.claims.filter((c) => c.entityId === wid && canSee(sel, c));
+      if (!cs.length) return;
+      const sp = entityTimeSpan(cs, now);
+      spans[wid] = sp;
+      cs.forEach((c) => {
+        if (c.createdAt < tMin) tMin = c.createdAt;
+        if (c.createdAt > tMax) tMax = c.createdAt;
+      });
+      if (sp.start < tMin) tMin = sp.start;
+      if (sp.end > tMax) tMax = sp.end;
+    });
+    if (!isFinite(tMin)) {
+      tMin = now - 86400000;
+      tMax = now + 86400000;
+    }
+    tMin = Math.min(tMin, now);
+    tMax = Math.max(tMax, now);
+    const pad = ((tMax - tMin) || 86400000) * 0.06;
+    tMin -= pad;
+    tMax += pad;
+    this.tMin = tMin;
+    this.tMax = tMax;
+    this.tNow = now;
+    const timeToX = (t: number) => ((t - tMin) / (tMax - tMin)) * 2 - 1;
+
     this.drawAxes();
     const zMap = this.computeWormZ(sel, vis);
     const wormByEid: Record<string, { head: any; tail: any }> = {};
@@ -377,14 +449,32 @@ export class CanvasController {
       if (!cs.length) return;
       const prog = workProgress(cs);
       const z = zMap[wid] ?? trackZ(w.track);
+      const sp = spans[wid];
       const w3: CurvePt[] = prog.map((p) => ({
-        x: p.stage * 2 - 1,
+        x: timeToX(p.c.createdAt),
         y: p.stall ? Math.max(0.04, p.c.importance - 0.12) : p.c.importance,
         z,
         imp: p.c.importance,
         stage: p.stage,
       }));
-      const w3meta = prog.map((p) => ({ stall: p.stall, c: p.c, stage: p.stage }));
+      const w3meta: any[] = prog.map((p) => ({
+        stall: p.stall,
+        c: p.c,
+        stage: p.stage,
+        projected: false,
+      }));
+      // 미래로 뻗는 머리: 진행/예정 업무는 예상 완료 시점까지 목을 늘인다
+      const lastP = prog[prog.length - 1];
+      if (sp && sp.end > lastP.c.createdAt + 60000) {
+        w3.push({
+          x: timeToX(sp.end),
+          y: lastP.c.importance,
+          z,
+          imp: lastP.c.importance,
+          stage: sp.progress,
+        });
+        w3meta.push({ stall: false, c: lastP.c, stage: sp.progress, projected: true });
+      }
       const sm3 = catmull3(w3, 16);
       const sm: ScreenPt[] = sm3.map((p) => {
         const pr = this.project(p.x, p.y, p.z);
@@ -407,6 +497,7 @@ export class CanvasController {
           stage: w3meta[i].stage,
           stall: w3meta[i].stall,
           c: w3meta[i].c,
+          projected: w3meta[i].projected,
         };
       });
       const avgDepth = sm.reduce((a, p) => a + p.depth, 0) / sm.length;
@@ -420,6 +511,7 @@ export class CanvasController {
         sm,
         joints,
         avgDepth,
+        sp,
         disp: workDisplay(sel, focusMode, wid),
       });
     });
@@ -492,13 +584,17 @@ export class CanvasController {
 
     worms.sort((a, b) => a.avgDepth - b.avgDepth);
     const zoom = this.cam.dist;
+    // 라벨은 본체를 모두 그린 뒤 겹침 회피로 한 번에 배치한다
+    const headLabels: any[] = [];
+    const jointLabels: any[] = [];
     worms.forEach((wm) => {
-      const { wid, w, sm, joints, disp } = wm as {
+      const { wid, w, sm, joints, disp, sp } = wm as {
         wid: string;
         w: Entity;
         sm: ScreenPt[];
         joints: any[];
         disp: Disp;
+        sp: TimeSpan;
       };
       const isFocus = wid === focusId,
         isHover = wid === hoverId;
@@ -563,6 +659,11 @@ export class CanvasController {
       ctx.globalAlpha = 1;
       joints.forEach((p: any) => {
         const r = (3 + p.c.importance * 9) * p.persp;
+        if (p.projected) {
+          // 미래 머리: 마커 원 생략(화살촉은 본체로 그려짐), 클릭 영역만 등록
+          this.wormPts.push({ sx: p.sx, sy: p.sy, r: r + 4, wid, depth: p.depth });
+          return;
+        }
         const sc = gray ? "#b0aea6" : stageColor(p.stage, 56);
         if (p.stall) {
           ctx.save();
@@ -609,32 +710,107 @@ export class CanvasController {
           }
         }
         if ((zoom > 1.3 || emph) && !gray) {
-          ctx.globalAlpha = 0.92;
-          ctx.fillStyle = "#5a5950";
-          ctx.font = "9px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(p.c.attr + " " + p.c.val, p.sx, p.sy - r - 4);
+          jointLabels.push({
+            sx: p.sx,
+            sy: p.sy - r - 4,
+            text: p.c.attr + " " + p.c.val,
+            emph,
+          });
         }
         this.wormPts.push({ sx: p.sx, sy: p.sy, r: r + 4, wid, depth: p.depth });
       });
       const head = joints[joints.length - 1];
       const hr = (3 + head.c.importance * 9) * head.persp;
-      ctx.globalAlpha = gray ? 0.4 : 1;
-      ctx.fillStyle = gray ? "#a3a199" : emph ? stageColor(headStage, 40) : "#3a392f";
-      ctx.font = (emph ? "600 " : "") + "11px sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(w.name, head.sx + hr + 6, head.sy + 3);
-      if ((emph || zoom > 1.2) && !gray) {
-        ctx.fillStyle = "#9a988e";
-        ctx.font = "9px sans-serif";
-        ctx.fillText(
-          "진행 " + Math.round(headStage * 100) + "%",
-          head.sx + hr + 6,
-          head.sy + 15,
-        );
+      // 라벨 후보로 수집 (배치는 아래에서 겹침 회피)
+      if (emph || !gray || zoom > 1.4) {
+        const showSub = !gray && (emph || zoom > 1.2);
+        const statusLab =
+          sp?.status === "past"
+            ? "완료"
+            : sp?.status === "future"
+              ? "예정 " + Math.round(headStage * 100) + "%"
+              : "진행 중 " + Math.round(headStage * 100) + "%";
+        headLabels.push({
+          x: head.sx + hr + 6,
+          y: head.sy + 3,
+          name: w.name,
+          sub: showSub ? statusLab : null,
+          nameColor: gray ? "#a3a199" : emph ? stageColor(headStage, 40) : "#3a392f",
+          subColor: sp?.status === "future" ? "#2563a8" : "#9a988e",
+          emph,
+          gray,
+          imp: head.c.importance,
+          disp,
+        });
       }
       ctx.globalAlpha = 1;
     });
+
+    this.drawLabels(headLabels, jointLabels);
+  }
+
+  // 라벨 겹침 회피: 우선순위 순으로 사각형을 배치하고, 겹치면 위/아래로 살짝 밀거나 생략한다
+  private drawLabels(headLabels: any[], jointLabels: any[]) {
+    const ctx = this.ctx;
+    const placed: { x: number; y: number; w: number; h: number }[] = [];
+    const overlaps = (r: { x: number; y: number; w: number; h: number }) =>
+      placed.some(
+        (p) =>
+          !(r.x + r.w < p.x || r.x > p.x + p.w || r.y + r.h < p.y || r.y > p.y + p.h),
+      );
+    // baseY = 텍스트 baseline. rect top ≈ baseY-9
+    const place = (x: number, baseY: number, w: number, h: number, force: boolean) => {
+      const tries = [0, -13, 13, -26, 26, -39, 39, -52, 52];
+      for (const dy of tries) {
+        const rect = { x, y: baseY + dy - 9, w, h };
+        if (force || !overlaps(rect)) {
+          placed.push(rect);
+          return baseY + dy;
+        }
+      }
+      return force ? baseY : null;
+    };
+    const halo = (text: string, x: number, y: number, color: string) => {
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(250,250,248,.9)";
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+    };
+
+    const rank = (d: string) => (d === "full" ? 0 : d === "rel" ? 1 : 2);
+    headLabels.sort(
+      (a, b) =>
+        Number(b.emph) - Number(a.emph) || rank(a.disp) - rank(b.disp) || b.imp - a.imp,
+    );
+
+    ctx.textAlign = "left";
+    for (const L of headLabels) {
+      ctx.font = (L.emph ? "600 " : "") + "11px sans-serif";
+      const w = ctx.measureText(L.name).width;
+      const h = L.sub ? 23 : 14;
+      const y = place(L.x, L.y, w, h, L.emph);
+      if (y == null) continue;
+      ctx.globalAlpha = L.gray ? 0.5 : 1;
+      halo(L.name, L.x, y, L.nameColor);
+      if (L.sub) {
+        ctx.font = "9px sans-serif";
+        halo(L.sub, L.x, y + 12, L.subColor);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    jointLabels.sort((a, b) => Number(b.emph) - Number(a.emph));
+    ctx.textAlign = "center";
+    ctx.font = "9px sans-serif";
+    for (const L of jointLabels) {
+      const w = ctx.measureText(L.text).width;
+      const y = place(L.sx - w / 2, L.sy, w, 11, L.emph);
+      if (y == null) continue;
+      ctx.globalAlpha = 0.95;
+      halo(L.text, L.sx, y, "#5a5950");
+      ctx.globalAlpha = 1;
+    }
   }
 
   // ───────── graph ─────────

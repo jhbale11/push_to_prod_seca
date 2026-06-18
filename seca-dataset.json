@@ -172,6 +172,12 @@
         "track": "sales",
         "account": "a_byeol",
         "owner": "p_jiho"
+      },
+      {
+        "id": "d_haneul",
+        "name": "하늘제약 신규",
+        "track": "sales",
+        "owner": "p_jiho"
       }
     ],
     "projects": [
@@ -202,6 +208,12 @@
       {
         "id": "pr_eval",
         "name": "한국어 안전 평가셋",
+        "track": "ml",
+        "owner": "p_sujin"
+      },
+      {
+        "id": "pr_modelv2",
+        "name": "한국어 모델 v2",
         "track": "ml",
         "owner": "p_sujin"
       }
@@ -304,6 +316,12 @@
         "name": "AI 도입 웨비나",
         "track": "mktg",
         "owner": "p_nara"
+      },
+      {
+        "id": "cm_q3_townhall",
+        "name": "Q3 타운홀",
+        "track": "exec",
+        "owner": "p_jihyun"
       }
     ]
   },
@@ -649,6 +667,31 @@
       "cm_webinar",
       "pr_api",
       "연계"
+    ],
+    [
+      "p_sujin",
+      "pr_modelv2",
+      "담당"
+    ],
+    [
+      "pr_eval",
+      "pr_modelv2",
+      "연계"
+    ],
+    [
+      "p_jiho",
+      "d_haneul",
+      "담당"
+    ],
+    [
+      "cm_webinar",
+      "d_haneul",
+      "지원"
+    ],
+    [
+      "p_jihyun",
+      "cm_q3_townhall",
+      "담당"
     ]
   ],
   "claims": [
@@ -1432,6 +1475,71 @@
       "status": "promoted",
       "trust": "confirmed",
       "imp": 0.54
+    },
+    {
+      "e": "pr_modelv2",
+      "attr": "단계",
+      "val": "계획",
+      "old": null,
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "한국어 모델 v2 계획 수립. 평가셋 결과 반영 예정",
+      "age": 120,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.6
+    },
+    {
+      "e": "pr_modelv2",
+      "attr": "일정",
+      "val": "8월 착수 예정",
+      "old": null,
+      "vis": 2,
+      "by": "p_sujin",
+      "src": "Q3 착수 목표",
+      "age": 90,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.55
+    },
+    {
+      "e": "cm_q3_townhall",
+      "attr": "상태",
+      "val": "준비 예정",
+      "old": null,
+      "vis": 2,
+      "by": "p_jihyun",
+      "src": "Q3 타운홀 안건 수집 예정",
+      "age": 80,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.5
+    },
+    {
+      "e": "d_haneul",
+      "attr": "단계",
+      "val": "리드",
+      "old": null,
+      "vis": 2,
+      "by": "p_jiho",
+      "src": "하늘제약 신규 리드. 웨비나 후 인바운드",
+      "age": 150,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.4
+    },
+    {
+      "e": "d_haneul",
+      "attr": "규모",
+      "val": "5천(예상)",
+      "old": null,
+      "vis": 3,
+      "by": "p_jiho",
+      "src": "초기 예상 규모 5천만",
+      "age": 140,
+      "status": "promoted",
+      "trust": "auto",
+      "imp": 0.45
     }
   ]
 }

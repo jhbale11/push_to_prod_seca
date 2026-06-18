@@ -175,10 +175,24 @@ export function Legend() {
     <div className="legend">
       <div style={{ fontWeight: 600, color: "var(--text)", marginBottom: 5 }}>
         {view === "front"
-          ? "정면 · 진행×중요도"
+          ? "정면 · 시간×중요도"
           : view === "top"
-            ? "위 · 진행×트랙"
+            ? "위 · 시간×트랙"
             : "웜 = 업무 한 마리"}
+      </div>
+      <div className="row">
+        <span
+          className="sw"
+          style={{
+            background:
+              "linear-gradient(90deg,#cfcdc6 0,#cfcdc6 48%,#6a5cf0 48%,#6a5cf0 54%,#eef 54%)",
+          }}
+        />
+        X=시간 · 보라선=지금
+      </div>
+      <div className="row">
+        <span style={{ color: "var(--text2)" }}>◀ 과거·완료</span>
+        <span style={{ marginLeft: "auto", color: "var(--info)" }}>예정·미래 ▶</span>
       </div>
       <div className="row">
         <span
@@ -188,11 +202,7 @@ export function Legend() {
               "linear-gradient(90deg,hsl(222,50%,56%),hsl(270,62%,55%),hsl(30,62%,55%))",
           }}
         />
-        색=진행(발굴→완료)
-      </div>
-      <div className="row">
-        <span className="sw" style={{ background: "var(--text2)" }} />
-        굵기=중요도 · ▶=진행방향
+        색=진행 단계 · 굵기=중요도
       </div>
       <hr />
       <div style={{ color: "var(--text3)" }}>Z축=업무 유형 레인 · 흐림=관심 밖</div>

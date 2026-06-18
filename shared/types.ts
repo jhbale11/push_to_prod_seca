@@ -47,6 +47,7 @@ export interface Claim {
   target: Vis;
   cited: string[];
   createdAt: number; // epoch ms
+  rawDocId?: string; // 원문 문서 id (provenance)
 }
 
 export interface User {
@@ -112,19 +113,24 @@ export interface AgentMeta {
   model: string;
 }
 
-// 지식 입력 에이전트 결과
-export interface CaptureResult {
+// 지식 입력 에이전트 결과 (한 문서 → 여러 업무로 기록 가능)
+export interface CaptureClaim {
+  attr: string;
+  val: string;
+  oldVal: string | null;
+  vis: Vis;
+  importance: number;
+  src?: string;
+}
+export interface CaptureTarget {
   entityId: string | null; // 기존 엔티티 매칭 (null이면 신규)
   newEntityName: string | null;
   newEntityTrack: Track | null;
   newEntityType: EntityType | null;
-  claims: {
-    attr: string;
-    val: string;
-    oldVal: string | null;
-    vis: Vis;
-    importance: number;
-  }[];
+  claims: CaptureClaim[];
+}
+export interface CaptureResult {
+  targets: CaptureTarget[];
   note: string;
 }
 
@@ -169,6 +175,7 @@ export interface RawDataset {
     imp: number;
     target?: number;
     cited?: string[];
+    raw_doc_id?: string;
   }[];
 }
 

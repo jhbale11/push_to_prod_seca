@@ -24,7 +24,16 @@ export type Panel =
   | { kind: "board" }
   | { kind: "entity"; entityId: string }
   | { kind: "view"; applied: string }
-  | { kind: "captured"; entityId: string; created: Claim[]; isNew: boolean }
+  | {
+      kind: "captured";
+      created: Claim[];
+      note: string;
+      entityIds: string[];
+      primaryId: string;
+      fallback?: boolean;
+      docName?: string;
+      docText?: string;
+    }
   | {
       kind: "phases";
       query: string;
@@ -33,6 +42,8 @@ export type Panel =
       phase: LLMPhase;
       visibleCount?: number;
       pickedCount?: number;
+      docName?: string;
+      docText?: string;
     }
   | {
       kind: "ask";

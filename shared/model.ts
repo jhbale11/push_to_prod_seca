@@ -93,6 +93,7 @@ export function buildModel(raw: RawDataset, baseTime: number): Model {
     target: (c.target ?? c.vis) as Vis,
     cited: c.cited ?? [],
     createdAt: baseTime - (c.age ?? 0) * 60000,
+    rawDocId: c.raw_doc_id,
   }));
 
   return {

@@ -27,6 +27,12 @@ const FMTS: { f: ExtractFormat; label: string }[] = [
   { f: "csv", label: "CSV" },
   { f: "ppt", label: "PPT" },
 ];
+const PRESET_LAB: Record<ChatMode, string> = {
+  ask: "💬 질문 추천",
+  capture: "📥 기록 체험",
+  extract: "📑 추출 추천",
+  view: "🎥 뷰 전환",
+};
 
 export function ChatDock() {
   const chatMode = useStore((s) => s.chatMode);
@@ -50,14 +56,26 @@ export function ChatDock() {
 
   return (
     <div className="dock">
-      <div className="preset-bar">
-        {PRESETS.map((p) => (
-          <button key={p.id} className="preset-chip" onClick={() => runPreset(p)}>
-            {p.chip}
-            <span className="pl">{p.pl}</span>
-          </button>
-        ))}
-      </div>
+      {(() => {
+        const list = PRESETS.filter((p) => p.mode === chatMode);
+        if (!list.length) return null;
+        return (
+          <div className="preset-bar">
+            <span className="preset-grp-lab">{PRESET_LAB[chatMode]}</span>
+            {list.map((p) => (
+              <button
+                key={p.id}
+                className={`preset-chip pc-${p.mode}`}
+                title={p.note}
+                onClick={() => runPreset(p)}
+              >
+                {p.chip}
+                <span className="pl">{p.pl}</span>
+              </button>
+            ))}
+          </div>
+        );
+      })()}
 
       <div className="dock-modes">
         {MODES.map((m) => (
